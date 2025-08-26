@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "Product Catalog!"; // Sets the page title
+
+    DateTime renderTime = DateTime.Now; // storing current time
+
+    string PageTitle = "Our Awesome Products!!";
+    List<string> ProductNames = new List<string> 
+        {
+        "Laptop", 
+        "Smartphone", 
+        "Headphones", 
+        "Webcam"
+        };
+    List<decimal> ProductPrices = new List<decimal>
+        {
+        1200.00m,
+        800.00m,
+        150.00m,
+        75.00m
+        };
+    List<bool> IsOnSale = new List<bool>
+        {
+        true,
+        false,
+        true,
+        false
+        };
+
+}
+
+<h1>@(PageTitle)</h1>
+<p>Current Date/Time: @renderTime</p>
+
+<h2>Product List</h2>
+<p>Total Products:@ProductNames.Count</p>
+<hr>
+<p>@{
+    for (int i = 0; i < ProductNames.Count; i++) 
+    {
+        <div>
+            <ul>
+                <li>@ProductNames[i]</li>
+                <li>@ProductPrices[i].ToString("C")</li>
+                <li>@(IsOnSale[i] ? "on sale!" : "normal price")</li>
+            </ul>
+            @if (IsOnSale[i])
+            {
+                <span style="color: red; font-weight: bold;">SALE!</span>
+            }
+            <hr />
+        </div>
+    } 
+
+    }
+</p>
